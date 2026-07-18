@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>投标文件解析工具</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">标</span>
+          <div>
+            <strong>投标文件解析工具</strong>
+            <small>少功能，稳格式，可导出</small>
+          </div>
+        </div>
+
+        <nav class="steps" aria-label="工作流程">
+          <button class="step active" data-view="import"><span>1</span>导入解析</button>
+          <button class="step" data-view="facts"><span>2</span>核心信息</button>
+          <button class="step" data-view="outline"><span>3</span>应标目录</button>
+          <button class="step" data-view="write"><span>4</span>内容编写</button>
+          <button class="step" data-view="review"><span>5</span>检查评分</button>
+          <button class="step" data-view="export"><span>6</span>本地导出</button>
+        </nav>
+
+        <div class="template-box">
+          <span>当前模板</span>
+          <strong>可导入本地 Word 模板</strong>
+          <p>识别模板章节，导出时尽量沿用模板页眉页脚、页面设置和样式。</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="projectCode">未导入招标文件</p>
+            <h1 id="projectTitle">投标文件解析与应标书框架生成</h1>
+          </div>
+          <div class="countdown">
+            <span>距离开标</span>
+            <strong id="countdownText">待识别</strong>
+            <small id="openTimeText">导入文件后自动识别</small>
+          </div>
+          <div class="top-actions">
+            <button class="ghost" id="saveBtn">保存项目</button>
+            <button class="primary" id="exportTopBtn">导出Word</button>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="work-area">
+            <section class="view active" id="import"></section>
+            <section class="view" id="facts"></section>
+            <section class="view" id="outline"></section>
+            <section class="view" id="write"></section>
+            <section class="view" id="review"></section>
+            <section class="view" id="export"></section>
+          </div>
+
+          <aside class="side-panel">
+            <h2>稳定性原则</h2>
+            <div class="principle">
+              <strong>源文件只读</strong>
+              <p>导入文件只解析，不直接修改原始招标文件。</p>
+            </div>
+            <div class="principle">
+              <strong>结构化保存</strong>
+              <p>核心信息、目录、章节、图片和检查结果分开保存。</p>
+            </div>
+            <div class="principle">
+              <strong>模板化导出</strong>
+              <p>最终 Word 统一套模板，减少字体、编号、表格和图片跑版。</p>
+            </div>
+            <div class="status-card" id="sideStatus"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
